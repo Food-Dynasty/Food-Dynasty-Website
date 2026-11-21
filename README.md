@@ -20,7 +20,7 @@ On top of that, the weekly sales changed every week, and nobody at the store cou
 | Page | Purpose |
 |---|---|
 | Home | Hours, payment options, this week's free deals, the holiday dinner feature, ways to shop from home, store perks |
-| Weekly Sales | This week's ad, uploaded by staff (falls back to the store's Key Food ad page) |
+| Weekly Sales | This week's ad, uploaded by staff |
 | Holiday Menu | Thanksgiving, Christmas or Easter dinner menu, themed per holiday; hidden when there isn't one |
 | Order Catering Online | Full catering menu with a tray, live totals with NYC tax, pickup or delivery, and required side and pie choices for holiday dinners |
 | Send Us Your Grocery List | Customers type a list and pick a delivery time; staff shop it and call with the total |
