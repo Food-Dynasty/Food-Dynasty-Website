@@ -2674,3 +2674,47 @@ html {
     opacity: 0;
   }
 }
+
+/* --- Banner photos drift slowly closer (a copy of the banner's own background, zoomed) --- */
+.hero:not(.holiday-hero) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero:not(.holiday-hero)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: inherit;           /* the same photo and dark tint as the banner */
+  transform-origin: 60% 40%;
+  animation: banner-drift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes banner-drift {
+  from { transform: scale(1); }
+  to   { transform: scale(1.09); }
+}
+
+/* --- Snowfall over the Christmas banner (drawn by js/snow.js) --- */
+.snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;          /* never blocks the buttons */
+  z-index: 0;
+}
+
+.hero-xmas .container {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero:not(.holiday-hero)::before {
+    animation: none;
+  }
+}
