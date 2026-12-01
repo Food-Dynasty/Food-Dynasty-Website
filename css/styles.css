@@ -2718,3 +2718,23 @@ html {
     animation: none;
   }
 }
+
+/* --- Christmas: a Santa hat on the logo's crown (drawn in the logo's own cartoon style) --- */
+[data-season="christmas"] .site-header .container > a:first-child {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+[data-season="christmas"] .site-header .container > a:first-child::after {
+  content: "";
+  position: absolute;
+  left: 35%;
+  top: -15%;
+  width: 30%;
+  aspect-ratio: 100 / 80;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cpath d='M12 60 C15 36 33 12 60 9 C77 7 91 15 93 31 L85 35 C81 26 74 24 68 27 C75 39 79 49 83 60 Z' fill='%23d62b35' stroke='%23111' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M24 52 C28 36 40 22 56 17' fill='none' stroke='%23ff6b72' stroke-width='3' stroke-linecap='round' opacity='.7'/%3E%3Crect x='5' y='54' width='86' height='18' rx='9' fill='%23fff' stroke='%23111' stroke-width='3'/%3E%3Ccircle cx='89' cy='36' r='9' fill='%23fff' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(-12deg);
+  transform-origin: 40% 90%;
+  pointer-events: none;
+}
