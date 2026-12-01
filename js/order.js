@@ -237,14 +237,19 @@ function addToTray(id, size, choices) {
 
   if (existing && !item.unit) {
     existing.qty += 1;            // same tray in the same size again -> one more
+    trayFresh = { line: existing, kind: "bump" };
   } else if (!existing) {
     const line = { id: id, size: size, qty: minQty(item), note: "" };
     if (choices) line.choices = choices;
     tray.push(line);
+    trayFresh = { line: line, kind: "new" };
   }
   saveTray();
   renderTray();
 }
+
+// The line just added (slides in) or added again (its price flashes); only on the next render
+var trayFresh = null;   // var: renderTray can run before this line during page load
 
 function renderTray() {
   const box = $("tray-lines");
@@ -259,8 +264,9 @@ function renderTray() {
         : item.sizes[line.size][0] + " · " + money(item.sizes[line.size][1]) + " each";
       const qtyName = item.unit ? unitWord(item, true) : "qty";
 
+      const fresh = trayFresh && trayFresh.line === line ? " tray-line-" + trayFresh.kind : "";
       return (
-        '<div class="tray-line" data-index="' + index + '">' +
+        '<div class="tray-line' + fresh + '" data-index="' + index + '">' +
           '<div class="tray-line-top">' +
             '<span class="tray-line-name">' + escapeHTML(item.name) + "</span>" +
             '<span class="tray-line-price">' + money(linePrice(line)) + "</span>" +
@@ -281,6 +287,7 @@ function renderTray() {
       );
     }).join("");
   }
+  trayFresh = null;
 
   // Totals and the phone "View tray" bar
   const totals = trayTotals();

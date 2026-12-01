@@ -61,4 +61,16 @@
   // Jump links (like catering.html#pasta) scroll before any scroll event we see
   window.addEventListener("load", check);
   window.addEventListener("hashchange", check);
+
+  // For content built after page load (the Holiday Table): reveal those elements the same way
+  window.FDReveal = function (elements) {
+    let index = 0;
+    Array.prototype.forEach.call(elements, function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add("reveal");
+      el.style.transitionDelay = (index++ % 3) * 70 + "ms";
+      pending.push(el);
+    });
+    window.addEventListener("scroll", onScroll, { passive: true });
+  };
 })();

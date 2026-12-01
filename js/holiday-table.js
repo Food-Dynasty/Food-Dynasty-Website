@@ -133,4 +133,6 @@
     grid.classList.toggle("xmas-grid-single", !dinner || !side);
   }
   box.hidden = false;
+  // Slide the panels in as they scroll into view (js/animate.js; skipped with reduced motion)
+  if (window.FDReveal) window.FDReveal(box.querySelectorAll(".xmas-dinner, .xmas-panel"));
 })();
