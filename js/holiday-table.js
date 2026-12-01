@@ -91,12 +91,12 @@
     );
   }
 
-  function fruitHTML(cat) {
-    const item = cat.items[0];
+  // The Fresh Fruit Platter is on the catering menu all year (Cold Platters); the season just features it
+  function fruitHTML(item) {
     return (
       '<article class="xmas-panel xmas-fruit">' +
-        '<img src="images/holiday-fruit-platter.jpg" alt="A holiday fruit platter with watermelon, pineapple, melon, strawberries, grapes, kiwi and blueberries around a bowl of dip" loading="lazy" width="600" height="250">' +
-        "<h3>Holiday Fruit Platters</h3>" +
+        '<img src="images/holiday-fruit-platter.jpg" alt="A fresh fruit platter with watermelon, pineapple, melon, strawberries, grapes, kiwi and blueberries around a bowl of dip" loading="lazy" width="600" height="250">' +
+        "<h3>Fresh Fruit Platters</h3>" +
         '<ul class="xmas-sizes">' +
           item.sizes.map(function (size) {
             const parts = size[0].split(", ");
@@ -104,8 +104,8 @@
           }).join("") +
         "</ul>" +
         '<p class="xmas-actions">' +
-          '<a class="button button-outline" href="order.html#fruit-platters">Order a Platter</a>' +
-          '<span class="xmas-deadline">' + esc(deadline(cat)) + "</span>" +
+          '<a class="button button-outline" href="order.html#cold-platters">Order a Platter</a>' +
+          '<span class="xmas-deadline">Order 3 days ahead</span>' +
         "</p>" +
       "</article>"
     );
@@ -120,7 +120,8 @@
     note.hidden = false;
   }
   const packages = category("new-year");
-  const fruit = category("fruit-platters");
+  const coldPlatters = CATERING_MENU.find(function (c) { return c.id === "cold-platters"; });
+  const fruit = coldPlatters && coldPlatters.items.find(function (item) { return item.name === "Fresh Fruit Platter"; });
   const side = (packages ? packagesHTML(packages) : "") + (fruit ? fruitHTML(fruit) : "");
 
   const grid = box.querySelector("[data-table]");

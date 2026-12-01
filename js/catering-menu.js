@@ -22,8 +22,7 @@ function seasonWindow(season, year) {
   }
   const windows = {
     christmas: [[11, 1], [11, 22]],         // Christmas Dec 25
-    newyear: [[11, 1], [11, 28]],           // New Year's Eve Dec 31
-    "holiday-fruit": [[11, 1], [11, 28]]
+    newyear: [[11, 1], [11, 28]]            // New Year's Eve Dec 31
   };
   const dates = windows[season];
   return dates && { from: new Date(year, dates[0][0], dates[0][1]), to: new Date(year, dates[1][0], dates[1][1]) };
@@ -149,16 +148,6 @@ const CATERING_MENU = [
     ]
   },
   {
-    id: "fruit-platters",
-    name: "Holiday Fruit Platters",
-    season: "holiday-fruit",
-    note: "Freshly prepared in the store.",
-    items: [
-      { name: "Holiday Fruit Platter",
-        sizes: [["Small, serves 12–16", 35], ["Medium, serves 20–24", 45], ["Large, serves 28–32", 60]] }
-    ]
-  },
-  {
     id: "packages",
     name: "Buffet Packages",
     note: "Priced per person, plus tax. Minimum 20 people.",
@@ -217,7 +206,9 @@ const CATERING_MENU = [
       platter("Finger Sandwiches", 60, 100),
       platter("Assorted Wraps", 70, 100),
       platter("International Cheese", 60, 90),
-      platter("Fresh Fruit Bowl", 60, 80),
+      { name: "Fresh Fruit Platter",
+        sizes: [["Small, serves 12–16", 35], ["Medium, serves 20–24", 45], ["Large, serves 28–32", 60]],
+        hint: "Fresh-cut seasonal fruit and berries, prepared in the store." },
       platter("Shrimp Cocktail", 80, 120),
       platter("Artisan Sandwiches", 80, 110),
       platter("Cold Cut Platter", 70, 100),
