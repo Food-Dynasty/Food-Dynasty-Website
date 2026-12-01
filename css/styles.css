@@ -2389,22 +2389,6 @@ html {
   background: #eef4ef;
 }
 
-/* Catering pages: a slim Christmas strip linking to the specials */
-.xmas-strip {
-  background: var(--xmas-berry);
-  color: white;
-  text-align: center;
-  padding: 14px 16px;
-  margin: 0;
-  font-weight: 600;
-}
-
-.xmas-strip a {
-  color: var(--yellow);
-  font-weight: 800;
-  text-underline-offset: 3px;
-}
-
 @media (min-width: 900px) {
   .xmas-grid {
     grid-template-columns: 1.15fr 1fr;
