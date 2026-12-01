@@ -6,3 +6,7 @@ README.md
 supabase
 *.sql
 .wrangler
+.impeccable
+PRODUCT.md
+DESIGN.md
+.claude

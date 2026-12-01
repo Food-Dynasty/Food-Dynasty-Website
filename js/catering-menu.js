@@ -13,12 +13,29 @@ function thanksgivingDate(year) {
   return new Date(year, 10, firstThursday + 21);      // + 3 weeks = 4th Thursday
 }
 
+// Holiday categories show online from their first day until 3 days before the holiday
+// (orders need 3 days' notice). Dates are [month, day]; months count from 0.
+function seasonWindow(season, year) {
+  if (season === "thanksgiving") {
+    const holiday = thanksgivingDate(year);
+    return { from: new Date(year, 10, 1), to: new Date(year, 10, holiday.getDate() - 3) };
+  }
+  const windows = {
+    christmas: [[11, 1], [11, 22]],         // Christmas Dec 25
+    newyear: [[11, 1], [11, 28]],           // New Year's Eve Dec 31
+    "holiday-fruit": [[11, 1], [11, 28]]
+  };
+  const dates = windows[season];
+  return dates && { from: new Date(year, dates[0][0], dates[0][1]), to: new Date(year, dates[1][0], dates[1][1]) };
+}
+
 function categoryInSeason(category, today) {
-  if (category.season !== "thanksgiving") return true;
+  if (!category.season) return true;
   const day = today || new Date();
-  const lastOrderDay = thanksgivingDate(day.getFullYear());
-  lastOrderDay.setDate(lastOrderDay.getDate() - 3);
-  return day >= new Date(day.getFullYear(), 10, 1) && day <= new Date(lastOrderDay.getFullYear(), lastOrderDay.getMonth(), lastOrderDay.getDate(), 23, 59);
+  const range = seasonWindow(category.season, day.getFullYear());
+  if (!range) return true;
+  range.to.setHours(23, 59, 59);
+  return day >= range.from && day <= range.to;
 }
 
 const TG_STUFFING = ["Traditional Vegetable", "Sausage Stuffing", "Cranberry & Vegetables"];
@@ -31,6 +48,23 @@ const TG_POTATO_HALF = TG_POTATO_FULL.concat(["Rosemary Potatoes"]);
 // Pie flavors from the store, most popular first
 const TG_PIE = ["Pumpkin Pie", "Apple Pie", "Pecan Pie", "Apple Crumb Pie", "Cherry Pie",
                 "Pumpkin Spice Pie", "Blueberry Pie", "Cranberry Pie"];
+
+// Christmas Dinner choices, from the 2026 Valpak ad
+const XMAS_APPETIZER = ["Caprese Platter", "Baked Clams", "Fried Calamari"];
+const XMAS_PASTA = ["Baked Lasagna (Meat)", "Baked Lasagna (Cheese)", "Baked Ziti", "Penne Vodka", "Stuffed Shells"];
+const XMAS_ENTREE = ["Chicken Francese", "Roasted Beef Eye Round", "Whole Turkey (18–20 lb) with Gravy",
+                     "Sliced Turkey Breast with Gravy", "Baked Virginia Ham", "Roasted Loin of Pork"];
+const XMAS_VEGETABLE = ["Mixed Grilled Vegetables", "Steamed Vegetables", "String Beans", "Broccoli Oreganata"];
+const XMAS_POTATO = ["Seasoned Potato Wedges", "Rosemary Roasted Potatoes",
+                     "Caramelized Onion Mashed Potatoes", "Cheddar Mashed Potatoes"];
+const XMAS_CHOICES = [
+  { name: "Appetizer", options: XMAS_APPETIZER },
+  { name: "Pasta", options: XMAS_PASTA },
+  { name: "Entree", options: XMAS_ENTREE },
+  { name: "Vegetable", options: XMAS_VEGETABLE },
+  { name: "Potato", options: XMAS_POTATO }
+];
+const XMAS_INCLUDES = "Includes dinner rolls, tossed salad with balsamic dressing, prosciutto bread, a cookie tray and soda.";
 
 // One entry per dropdown: a "Pie" choice with count 2 becomes "Pie 1" and "Pie 2"
 function choiceSlots(item) {
@@ -82,6 +116,46 @@ const CATERING_MENU = [
           { name: "Potato", options: TG_POTATO_FULL },
           { name: "Pie", count: 2, options: TG_PIE }
         ] }
+    ]
+  },
+  {
+    id: "christmas",
+    name: "Christmas Dinner",
+    season: "christmas",
+    note: "Plus tax. Pick 1 appetizer, pasta, entree, vegetable and potato for each dinner.",
+    items: [
+      { name: "Christmas Dinner for 8–10", sizes: [["Half trays", 299]],
+        hint: "Half trays of your appetizer, pasta, entree, vegetable and potato. " + XMAS_INCLUDES,
+        choices: XMAS_CHOICES },
+      { name: "Christmas Dinner for 12–15", sizes: [["Full trays", 359]],
+        hint: "Full trays of your appetizer, pasta, entree, vegetable and potato. " + XMAS_INCLUDES,
+        choices: XMAS_CHOICES }
+    ]
+  },
+  {
+    id: "new-year",
+    name: "New Year's Party Packages",
+    season: "newyear",
+    note: "Plus tax. Ring in the new year with heroes, ziti and party platters.",
+    items: [
+      { name: "New Year's Package #1", sizes: [["Package", 129.99]],
+        hint: "3 ft hero, half tray of baked ziti, 2 bags of chips and 2 bottles of soda." },
+      { name: "New Year's Package #2", sizes: [["Package", 229.99]],
+        hint: "4 ft hero, half tray of baked ziti, a small party platter, 3 bags of chips and 3 bottles of soda.",
+        choices: [{ name: "Platter", options: ["Small Quesadilla Platter", "Small Mini Fried Food Platter"] }] },
+      { name: "New Year's Package #3", sizes: [["Package", 399]],
+        hint: "6 ft hero, full tray of baked ziti, a large party platter, spinach dip, 4 bags of chips and 4 bottles of soda.",
+        choices: [{ name: "Platter", options: ["Large Quesadilla Platter", "Large Fried Food Platter"] }] }
+    ]
+  },
+  {
+    id: "fruit-platters",
+    name: "Holiday Fruit Platters",
+    season: "holiday-fruit",
+    note: "Freshly prepared in the store.",
+    items: [
+      { name: "Holiday Fruit Platter",
+        sizes: [["Small, serves 12–16", 35], ["Medium, serves 20–24", 45], ["Large, serves 28–32", 60]] }
     ]
   },
   {

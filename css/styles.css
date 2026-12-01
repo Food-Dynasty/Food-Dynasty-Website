@@ -1964,3 +1964,476 @@ html {
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   }
 }
+
+/* ============ 13. CHRISTMAS SEASON ============
+   js/season.js sets <html data-season="christmas"> from Dec 1 through Jan 1.
+   Everything here only applies then; the rest of the year the site looks normal. */
+:root {
+  --xmas-night: #0a1f17;   /* evergreen at night */
+  --xmas-pine: #12382a;
+  --xmas-pine-line: #2b5a45;
+  --xmas-berry: #a3192f;   /* cranberry, from the printed ad's red */
+  --xmas-berry-dark: #6e0f1f;
+  --xmas-snow: #fff7e6;    /* warm white for text on the dark greens */
+  --xmas-mist: #c9dccf;    /* secondary text on the greens */
+}
+
+/* Seasonal blocks: hidden all year, shown in season (and the normal ones swap out) */
+.season-only {
+  display: none;
+}
+
+[data-season="christmas"] .season-only {
+  display: block;
+}
+
+[data-season="christmas"] .season-hide,
+[data-season="christmas"] #holiday-feature,
+[data-season="christmas"] #holiday-none {
+  display: none !important;
+}
+
+[data-season="christmas"] ::selection {
+  background: var(--xmas-berry);
+  color: white;
+}
+
+[data-season="christmas"] .top-bar {
+  background: var(--xmas-berry);
+  color: white;
+}
+
+[data-season="christmas"] .site-header {
+  position: relative;
+  z-index: 2;   /* the lights hang over the banner below */
+  background: var(--xmas-night);
+}
+
+/* --- The string of lights under the menu bar: a wire with bulbs, two sets twinkling in turn --- */
+[data-season="christmas"] .site-header::before,
+[data-season="christmas"] .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -24px;
+  height: 30px;
+  background-repeat: repeat-x;
+  background-size: 112px 30px;
+  pointer-events: none;
+}
+
+/* Wire + red and gold bulbs */
+[data-season="christmas"] .site-header::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='30'%3E%3Cpath d='M0 4 Q28 18 56 4 T112 4' fill='none' stroke='%233d5a4c' stroke-width='2'/%3E%3Crect x='12' y='8.75' width='4' height='4' rx='.8' fill='%232a3a32'/%3E%3Cellipse cx='14' cy='18.25' rx='4.6' ry='6.4' fill='%23ff3b44'/%3E%3Crect x='68' y='8.75' width='4' height='4' rx='.8' fill='%232a3a32'/%3E%3Cellipse cx='70' cy='18.25' rx='4.6' ry='6.4' fill='%23ffd100'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0 4px rgba(255, 190, 80, 0.75));
+  animation: xmas-twinkle 2.6s ease-in-out infinite;
+}
+
+/* Green and warm white bulbs on the same wire */
+[data-season="christmas"] .site-header::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='30'%3E%3Crect x='40' y='8.75' width='4' height='4' rx='.8' fill='%232a3a32'/%3E%3Cellipse cx='42' cy='18.25' rx='4.6' ry='6.4' fill='%233fdc84'/%3E%3Crect x='96' y='8.75' width='4' height='4' rx='.8' fill='%232a3a32'/%3E%3Cellipse cx='98' cy='18.25' rx='4.6' ry='6.4' fill='%23fff1c9'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0 4px rgba(255, 240, 200, 0.7));
+  animation: xmas-twinkle 2.6s ease-in-out -1.3s infinite;
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-season="christmas"] .site-header::before,
+  [data-season="christmas"] .site-header::after {
+    animation: none;
+  }
+}
+
+[data-season="christmas"] .main-nav a.nav-holiday {
+  color: var(--yellow);
+}
+
+/* --- Christmas banner (homepage and holiday page) --- */
+[data-season="christmas"] .hero-xmas {
+  display: block;
+  position: relative;
+  color: var(--xmas-snow);
+  text-align: left;
+  padding: 72px 0 64px;
+  background:
+    linear-gradient(100deg, rgba(10, 31, 23, 0.94) 0%, rgba(10, 31, 23, 0.82) 45%, rgba(10, 31, 23, 0.35) 100%),
+    linear-gradient(0deg, rgba(110, 15, 31, 0.55), transparent 55%),
+    url("../images/store-front.jpg") center / cover;
+}
+
+.hero-xmas h1 {
+  font-size: clamp(2.1rem, 6vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+  margin: 0 0 18px;
+  text-wrap: balance;
+}
+
+.hero-xmas h1 em {
+  font-style: normal;
+  color: var(--yellow);
+}
+
+.hero-xmas p {
+  font-size: 1.1rem;
+  color: var(--xmas-mist);
+  max-width: 46ch;
+  margin: 0 0 28px;
+}
+
+.hero-xmas .button {
+  margin: 0 10px 10px 0;
+}
+
+.hero-xmas .button-outline {
+  color: var(--xmas-snow);
+  border-color: rgba(255, 247, 230, 0.7);
+}
+
+.hero-xmas .button-outline:hover,
+.hero-xmas .button-outline:focus-visible {
+  background: var(--xmas-snow);
+  color: var(--black);
+}
+
+/* The order deadline under the buttons */
+.hero-xmas .hero-xmas-note {
+  margin: 14px 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--yellow);
+}
+
+/* --- The Holiday Table: Christmas Dinner, New Year's packages, fruit platters --- */
+[data-season="christmas"] .xmas-table {
+  display: block;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(255, 209, 0, 0.07), transparent 60%),
+    var(--xmas-night);
+  color: var(--xmas-snow);
+  padding: 72px 0 80px;
+}
+
+.xmas-table-head {
+  max-width: 640px;
+  margin: 0 0 36px;
+}
+
+.xmas-table-head h2 {
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+  color: var(--xmas-snow);
+  text-align: left;
+}
+
+.xmas-table-head p {
+  color: var(--xmas-mist);
+  margin: 0;
+}
+
+.xmas-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.xmas-table h3 {
+  margin: 0 0 16px;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--xmas-snow);
+}
+
+/* Christmas Dinner: the big cranberry plate */
+.xmas-dinner {
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(255, 255, 255, 0.1), transparent 60%),
+    linear-gradient(160deg, var(--xmas-berry), var(--xmas-berry-dark));
+  border-radius: 14px;
+  padding: 28px 24px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.xmas-dinner h3 {
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  letter-spacing: -0.01em;
+}
+
+.xmas-tiers {
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.xmas-tiers li {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1.5px solid rgba(255, 209, 0, 0.55);
+  border-radius: 10px;
+  background: rgba(40, 0, 8, 0.25);
+}
+
+.xmas-tier-price {
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
+}
+
+.xmas-tier-who {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.xmas-tier-trays {
+  font-size: 0.85rem;
+  color: #f4c9cf;
+}
+
+.xmas-pick {
+  margin: 0 0 10px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--yellow);
+}
+
+.xmas-courses {
+  margin: 0 0 20px;
+  display: grid;
+  gap: 0;
+}
+
+.xmas-courses div {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.xmas-courses dt {
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f4c9cf;
+}
+
+.xmas-courses dd {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.xmas-opt {
+  white-space: nowrap;
+}
+
+.xmas-dot {
+  color: #f4c9cf;
+}
+
+.xmas-includes {
+  margin: 0 0 22px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fbe3e6;
+}
+
+.xmas-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 0;
+}
+
+.xmas-actions .button {
+  margin: 0;
+}
+
+.xmas-deadline {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--yellow);
+}
+
+.xmas-dinner .xmas-deadline {
+  color: #ffe58a;
+}
+
+/* New Year's and fruit platters: quieter pine panels beside the dinner */
+.xmas-side {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.xmas-panel {
+  background: var(--xmas-pine);
+  border: 1px solid var(--xmas-pine-line);
+  border-radius: 14px;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.xmas-panel .button-outline {
+  color: var(--xmas-snow);
+  border-color: var(--yellow);
+}
+
+.xmas-panel .button-outline:hover,
+.xmas-panel .button-outline:focus-visible {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.xmas-packages {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.xmas-packages li {
+  display: grid;
+  grid-template-columns: 6.2rem 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--xmas-pine-line);
+}
+
+.xmas-pk-price {
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
+}
+
+.xmas-pk-what {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--xmas-mist);
+}
+
+.xmas-fruit img {
+  display: block;
+  width: calc(100% + 48px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 12 / 5;
+  object-fit: cover;
+  margin: -24px -24px 20px;
+}
+
+.xmas-sizes {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.xmas-sizes li {
+  display: grid;
+  gap: 1px;
+  padding: 10px 8px;
+  text-align: center;
+  border: 1px solid var(--xmas-pine-line);
+  border-radius: 10px;
+}
+
+.xmas-sizes strong {
+  font-size: 1.35rem;
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
+}
+
+.xmas-sizes span {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.xmas-sizes small {
+  font-size: 0.8rem;
+  color: var(--xmas-mist);
+}
+
+.xmas-closed {
+  max-width: 560px;
+  color: var(--xmas-mist);
+}
+
+.xmas-closed a {
+  color: var(--yellow);
+}
+
+.xmas-table :focus-visible,
+.hero-xmas :focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+/* Holiday page in season: the soft menu background turns pine-tinted */
+[data-season="christmas"] .holiday-body #holiday-page {
+  background: #eef4ef;
+}
+
+/* Catering pages: a slim Christmas strip linking to the specials */
+[data-season="christmas"] .xmas-strip {
+  display: block;
+  background: var(--xmas-berry);
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.xmas-strip a {
+  color: var(--yellow);
+  font-weight: 800;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+  .xmas-grid {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: start;
+  }
+
+  .xmas-grid-single {
+    grid-template-columns: minmax(0, 720px);
+  }
+
+  .xmas-dinner {
+    padding: 36px 36px 32px;
+  }
+
+  .xmas-courses div {
+    grid-template-columns: 7.5rem 1fr;
+    gap: 16px;
+    align-items: baseline;
+  }
+
+  [data-season="christmas"] .hero-xmas {
+    padding: 104px 0 96px;
+  }
+}
+
+@media (max-width: 420px) {
+  .xmas-packages li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

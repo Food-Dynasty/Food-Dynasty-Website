@@ -112,11 +112,16 @@ function updateFulfillment() {
 /* ============ 2. BUILD THE MENU ON THE PAGE ============ */
 
 function renderMenu() {
-  const html = CATERING_MENU.filter(function (category) { return categoryInSeason(category); }).map(function (category, index) {
+  // order.html#christmas opens that category (links from the holiday sections)
+  const shown = CATERING_MENU.filter(function (category) { return categoryInSeason(category); });
+  const hash = decodeURIComponent(location.hash.slice(1));
+  const wanted = shown.some(function (category) { return category.id === hash; }) ? hash : "";
+  const html = shown.map(function (category, index) {
+    const open = wanted ? category.id === wanted : index === 0;
     return (
-      '<details class="order-cat"' + (index === 0 ? " open" : "") + ">" +
+      '<details class="order-cat" id="' + escapeHTML(category.id) + '"' + (open ? " open" : "") + ">" +
         "<summary>" + escapeHTML(category.name) +
-          ' <span class="order-cat-count">' + category.items.length + " items</span></summary>" +
+          ' <span class="order-cat-count">' + category.items.length + (category.items.length === 1 ? " item" : " items") + "</span></summary>" +
         (category.note ? '<p class="order-cat-note">' + escapeHTML(category.note) + "</p>" : "") +
         '<ul class="order-items">' + category.items.map(itemRowHTML).join("") + "</ul>" +
       "</details>"
@@ -124,6 +129,8 @@ function renderMenu() {
   }).join("");
 
   $("order-menu").innerHTML = html;
+  const target = wanted && document.getElementById(wanted);
+  if (target && target.classList.contains("order-cat")) target.scrollIntoView({ block: "start" });
 }
 
 function choicePicksHTML(item) {
