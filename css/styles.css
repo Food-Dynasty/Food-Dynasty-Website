@@ -103,6 +103,111 @@ h1, h2, h3 {
   color: var(--yellow);
 }
 
+/* --- Phone menu (js/nav.js): the links fold into a "Menu" dropdown under 768px --- */
+.nav-toggle {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .has-nav-toggle .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;            /* a comfortable thumb target */
+    padding: 8px 14px;
+    background: transparent;
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 160ms var(--ease-out, ease);
+  }
+
+  .has-nav-toggle .nav-toggle:active {
+    transform: scale(0.96);
+  }
+
+  .has-nav-toggle .nav-toggle[aria-expanded="true"] {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: var(--black);
+  }
+
+  .nav-toggle svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  /* The three lines turn into an X */
+  .nav-toggle-line {
+    transform-origin: 12px 12px;
+    transition: transform 260ms var(--ease-out, ease), opacity 160ms ease;
+  }
+
+  .nav-open .nav-toggle-top { transform: translateY(5px) rotate(45deg); }
+  .nav-open .nav-toggle-mid { opacity: 0; }
+  .nav-open .nav-toggle-bot { transform: translateY(-5px) rotate(-45deg); }
+
+  /* The links: a full-width list that slides open under the logo */
+  .has-nav-toggle .main-nav {
+    flex-basis: 100%;
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 300ms var(--ease-out, ease), visibility 0s linear 300ms;
+  }
+
+  .has-nav-toggle .nav-open .main-nav {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 300ms var(--ease-out, ease), visibility 0s;
+  }
+
+  .has-nav-toggle .main-nav ul {
+    overflow: hidden;
+    display: block;
+    min-height: 0;
+  }
+
+  .has-nav-toggle .main-nav li {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .has-nav-toggle .main-nav li:first-child {
+    margin-top: 6px;
+  }
+
+  .has-nav-toggle .main-nav a {
+    display: block;
+    padding: 13px 4px;
+    font-size: 1.05rem;
+    border-bottom: 0;
+  }
+
+  .has-nav-toggle .main-nav a[aria-current="page"]::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--yellow);
+    vertical-align: middle;
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .has-nav-toggle .main-nav,
+  .has-nav-toggle .nav-open .main-nav,
+  .nav-toggle-line {
+    transition: none;
+  }
+}
+
 /* ============ 5. HERO (the big banner) ============ */
 .hero {
   background:
