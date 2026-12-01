@@ -128,6 +128,15 @@
         '<p class="center-button">' + pdfLink(flyer) + "</p>" +
       "</div>";
     box.hidden = false;
+
+    // The banner on top shows the sale dates too
+    const heroDates = document.querySelector("[data-weekly-dates]");
+    if (heroDates && dates) {
+      heroDates.textContent = dates.replace("Valid ", "Deals good ");
+      heroDates.hidden = false;
+    }
+    // Pages ease in as they scroll into view (js/animate.js)
+    if (window.FDReveal) window.FDReveal(box.querySelectorAll(".flyer-page"));
   }
 
   // ---------- Homepage: headline deals in the "This Week's Deals" band ----------
@@ -138,10 +147,12 @@
     const pictures = flyer.deal_images || [];
     if (!lines.length && !pictures.length) return;
 
+    // On the Weekly Sales page itself, a deal picture jumps down to the full ad
+    const dealLink = document.getElementById("weekly-flyer") ? "#weekly-flyer" : "sales.html";
     if (pictures.length) {
       list.classList.add("deal-pictures");
       list.innerHTML = pictures.map(function (url, i) {
-        return '<li><a class="deal-picture" href="sales.html">' +
+        return '<li><a class="deal-picture" href="' + dealLink + '">' +
                  '<img src="' + esc(url) + '" alt="' + esc(lines[i] || "This week's deal") + '"' + (i > 1 ? ' loading="lazy"' : "") + ">" +
                "</a></li>";
       }).join("");
@@ -154,6 +165,8 @@
     }).join("");
     }
     list.hidden = false;
+    const band = document.getElementById("top-deals");   // the Weekly Sales page's deals band
+    if (band) band.hidden = false;
     const fallback = document.getElementById("deals-default");
     if (fallback && flyer.ends_on) fallback.textContent = "Deals good through " + niceDate(flyer.ends_on) + ".";
   }

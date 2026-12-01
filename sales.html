@@ -23,11 +23,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261201g">
-  <script src="js/season.js?v=20261201g"></script>
-  <script src="js/nav.js?v=20261201g"></script>
-  <script src="js/animate.js?v=20261201g" defer></script>
-  <script src="js/flyers.js?v=20261201g" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261201h">
+  <script src="js/season.js?v=20261201h"></script>
+  <script src="js/nav.js?v=20261201h"></script>
+  <script src="js/animate.js?v=20261201h" defer></script>
+  <script src="js/flyers.js?v=20261201h" defer></script>
 </head>
 
 <body>
@@ -60,6 +60,17 @@
       <div class="container">
         <h1>This Week's Sales</h1>
         <p>New deals every week on produce, meat, dairy and pantry staples.</p>
+        <p class="hero-dates" data-weekly-dates hidden></p>
+        <a class="button" href="#weekly-flyer">See the Full Ad</a>
+        <a class="button button-outline" href="grocery.html">Send Your Grocery List</a>
+      </div>
+    </section>
+
+    <!-- This week's headline deals (filled by js/flyers.js from what staff upload) -->
+    <section class="section sales-band" id="top-deals" hidden>
+      <div class="container">
+        <h2>This Week's Top Deals</h2>
+        <ul class="headline-deals" id="headline-deals" hidden></ul>
       </div>
     </section>
 

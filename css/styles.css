@@ -2738,3 +2738,20 @@ html {
   transform-origin: 40% 90%;
   pointer-events: none;
 }
+
+/* --- Weekly Sales page: sale dates in the banner, and the ad two pages wide on computers --- */
+.hero .hero-dates {
+  font-weight: 700;
+  color: var(--yellow);
+  margin-top: -10px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 900px) {
+  .flyer-section .flyer-pages {
+    max-width: 1100px;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+}
