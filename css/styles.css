@@ -302,7 +302,7 @@ h1, h2, h3 {
   max-width: 420px;
   margin: 0 auto;
   background: white;
-  border-top: 6px solid var(--yellow);
+  border: 2px solid var(--yellow);
   border-radius: 8px;
   padding: 16px 24px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);  /* soft shadow: x y blur color */
@@ -601,7 +601,7 @@ html {
 .package-card {
   background: white;
   border-radius: 10px;
-  border-top: 6px solid var(--yellow);
+  border: 2px solid var(--yellow);
   padding: 20px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
@@ -754,10 +754,10 @@ html {
   font-weight: 700;
 }
 
-/* Cards without photos: a yellow stripe on the left instead */
+/* Cards without photos: a yellow outline instead */
 .dept-card-simple {
   background: white;
-  border-left: 6px solid var(--yellow);
+  border: 2px solid var(--yellow);
   border-radius: 8px;
   padding: 16px 20px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
@@ -917,8 +917,8 @@ html {
 }
 
 .how-it-works {
-  background: var(--gray-light);
-  border-left: 6px solid var(--yellow);
+  background: #fff8d9;          /* soft yellow tint */
+  border: 1px solid #f0d873;
   border-radius: 8px;
   padding: 12px 20px;
   margin-bottom: 28px;
@@ -1220,7 +1220,7 @@ html {
 
 .optional {
   font-weight: 400;
-  color: #777777;
+  color: #666666;
 }
 
 .form-row {
@@ -1401,8 +1401,8 @@ html {
   max-width: 640px;
   margin: 0 auto 28px;
   padding: 16px 20px 16px 40px;
-  background: var(--gray-light);
-  border-left: 6px solid var(--yellow);
+  background: #fff8d9;          /* soft yellow tint */
+  border: 1px solid #f0d873;
   border-radius: 8px;
 }
 

@@ -106,8 +106,7 @@
     }
 
     if ((flyer.pages || [])[0]) {
-      part("image").src = flyer.pages[0];
-      part("image").alt = flyer.title + " menu";
+      part("flyer").innerHTML = '<img src="' + esc(flyer.pages[0]) + '" alt="' + esc(flyer.title + " menu") + '">';
       part("flyer").hidden = false;
     }
     box.hidden = false;
