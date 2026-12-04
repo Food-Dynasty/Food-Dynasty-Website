@@ -112,16 +112,11 @@ function updateFulfillment() {
 /* ============ 2. BUILD THE MENU ON THE PAGE ============ */
 
 function renderMenu() {
-  // order.html#christmas opens that category (links from the holiday sections)
-  const shown = CATERING_MENU.filter(function (category) { return categoryInSeason(category); });
-  const hash = decodeURIComponent(location.hash.slice(1));
-  const wanted = shown.some(function (category) { return category.id === hash; }) ? hash : "";
-  const html = shown.map(function (category, index) {
-    const open = wanted ? category.id === wanted : index === 0;
+  const html = CATERING_MENU.filter(function (category) { return categoryInSeason(category); }).map(function (category, index) {
     return (
-      '<details class="order-cat" id="' + escapeHTML(category.id) + '"' + (open ? " open" : "") + ">" +
+      '<details class="order-cat"' + (index === 0 ? " open" : "") + ">" +
         "<summary>" + escapeHTML(category.name) +
-          ' <span class="order-cat-count">' + category.items.length + (category.items.length === 1 ? " item" : " items") + "</span></summary>" +
+          ' <span class="order-cat-count">' + category.items.length + " items</span></summary>" +
         (category.note ? '<p class="order-cat-note">' + escapeHTML(category.note) + "</p>" : "") +
         '<ul class="order-items">' + category.items.map(itemRowHTML).join("") + "</ul>" +
       "</details>"
@@ -129,8 +124,6 @@ function renderMenu() {
   }).join("");
 
   $("order-menu").innerHTML = html;
-  const target = wanted && document.getElementById(wanted);
-  if (target && target.classList.contains("order-cat")) target.scrollIntoView({ block: "start" });
 }
 
 function choicePicksHTML(item) {
@@ -237,19 +230,14 @@ function addToTray(id, size, choices) {
 
   if (existing && !item.unit) {
     existing.qty += 1;            // same tray in the same size again -> one more
-    trayFresh = { line: existing, kind: "bump" };
   } else if (!existing) {
     const line = { id: id, size: size, qty: minQty(item), note: "" };
     if (choices) line.choices = choices;
     tray.push(line);
-    trayFresh = { line: line, kind: "new" };
   }
   saveTray();
   renderTray();
 }
-
-// The line just added (slides in) or added again (its price flashes); only on the next render
-var trayFresh = null;   // var: renderTray can run before this line during page load
 
 function renderTray() {
   const box = $("tray-lines");
@@ -264,9 +252,8 @@ function renderTray() {
         : item.sizes[line.size][0] + " · " + money(item.sizes[line.size][1]) + " each";
       const qtyName = item.unit ? unitWord(item, true) : "qty";
 
-      const fresh = trayFresh && trayFresh.line === line ? " tray-line-" + trayFresh.kind : "";
       return (
-        '<div class="tray-line' + fresh + '" data-index="' + index + '">' +
+        '<div class="tray-line" data-index="' + index + '">' +
           '<div class="tray-line-top">' +
             '<span class="tray-line-name">' + escapeHTML(item.name) + "</span>" +
             '<span class="tray-line-price">' + money(linePrice(line)) + "</span>" +
@@ -287,7 +274,6 @@ function renderTray() {
       );
     }).join("");
   }
-  trayFresh = null;
 
   // Totals and the phone "View tray" bar
   const totals = trayTotals();

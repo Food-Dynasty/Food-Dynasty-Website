@@ -302,7 +302,7 @@ h1, h2, h3 {
   max-width: 420px;
   margin: 0 auto;
   background: white;
-  border: 2px solid var(--yellow);
+  border-top: 6px solid var(--yellow);
   border-radius: 8px;
   padding: 16px 24px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);  /* soft shadow: x y blur color */
@@ -601,7 +601,7 @@ html {
 .package-card {
   background: white;
   border-radius: 10px;
-  border: 2px solid var(--yellow);
+  border-top: 6px solid var(--yellow);
   padding: 20px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
@@ -754,10 +754,10 @@ html {
   font-weight: 700;
 }
 
-/* Cards without photos: a yellow outline instead */
+/* Cards without photos: a yellow stripe on the left instead */
 .dept-card-simple {
   background: white;
-  border: 2px solid var(--yellow);
+  border-left: 6px solid var(--yellow);
   border-radius: 8px;
   padding: 16px 20px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
@@ -917,8 +917,8 @@ html {
 }
 
 .how-it-works {
-  background: #fff8d9;          /* soft yellow tint */
-  border: 1px solid #f0d873;
+  background: var(--gray-light);
+  border-left: 6px solid var(--yellow);
   border-radius: 8px;
   padding: 12px 20px;
   margin-bottom: 28px;
@@ -1220,7 +1220,7 @@ html {
 
 .optional {
   font-weight: 400;
-  color: #666666;
+  color: #777777;
 }
 
 .form-row {
@@ -1401,8 +1401,8 @@ html {
   max-width: 640px;
   margin: 0 auto 28px;
   padding: 16px 20px 16px 40px;
-  background: #fff8d9;          /* soft yellow tint */
-  border: 1px solid #f0d873;
+  background: var(--gray-light);
+  border-left: 6px solid var(--yellow);
   border-radius: 8px;
 }
 
@@ -1470,19 +1470,16 @@ html {
   transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.2s;
 }
 
-/* Hover lifts only on devices with a real mouse, so phones don't get "stuck" lifted buttons */
-@media (hover: hover) and (pointer: fine) {
-  .button:hover {
-    transform: translateY(-2px);   /* moves up 2px */
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
-  }
+.button:hover {
+  transform: translateY(-2px);   /* moves up 2px */
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
 
-  .card:hover,
-  .save-card:hover,
-  .package-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
-  }
+.card:hover,
+.save-card:hover,
+.package-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
 }
 
 /* Starting point: invisible and 24px lower */
@@ -2071,672 +2068,6 @@ html {
   .headline-deals {
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   }
-}
-
-/* ============ 13. CHRISTMAS SEASON ============
-   js/season.js sets <html data-season="christmas"> from Dec 1 through Jan 1.
-   Everything here only applies then; the rest of the year the site looks normal. */
-:root {
-  --xmas-night: #0a1f17;   /* evergreen at night */
-  --xmas-pine: #12382a;
-  --xmas-pine-line: #2b5a45;
-  --xmas-berry: #a3192f;   /* cranberry, from the printed ad's red */
-  --xmas-berry-dark: #6e0f1f;
-  --xmas-snow: #fff7e6;    /* warm white for text on the dark greens */
-  --xmas-mist: #c9dccf;    /* secondary text on the greens */
-}
-
-/* Seasonal blocks: hidden all year, shown in season (and the normal ones swap out) */
-.season-only {
-  display: none;
-}
-
-[data-season="christmas"] .season-only {
-  display: block;
-}
-
-[data-season="christmas"] .season-hide,
-[data-season="christmas"] #holiday-feature,
-[data-season="christmas"] #holiday-none {
-  display: none !important;
-}
-
-[data-season="christmas"] ::selection {
-  background: var(--xmas-berry);
-  color: white;
-}
-
-[data-season="christmas"] .top-bar {
-  background: var(--xmas-berry);
-  color: white;
-}
-
-[data-season="christmas"] .site-header {
-  position: relative;
-  z-index: 2;   /* the lights hang over the banner below */
-  background: var(--xmas-night);
-}
-
-/* --- The string of lights under the menu bar: a wire with bulbs, two sets twinkling in turn --- */
-[data-season="christmas"] .site-header::before,
-[data-season="christmas"] .site-header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -24px;
-  height: 30px;
-  background-repeat: repeat-x;
-  background-size: 112px 30px;
-  pointer-events: none;
-}
-
-/* Wire + red and gold bulbs */
-[data-season="christmas"] .site-header::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='30'%3E%3Cpath d='M0 4 Q28 18 56 4 T112 4' fill='none' stroke='%233d5a4c' stroke-width='2'/%3E%3Crect x='12' y='8.75' width='4' height='4' rx='.8' fill='%232a3a32'/%3E%3Cellipse cx='14' cy='18.25' rx='4.6' ry='6.4' fill='%23ff3b44'/%3E%3Crect x='68' y='8.75' width='4' height='4' rx='.8' fill='%232a3a32'/%3E%3Cellipse cx='70' cy='18.25' rx='4.6' ry='6.4' fill='%23ffd100'/%3E%3C/svg%3E");
-  filter: drop-shadow(0 0 4px rgba(255, 190, 80, 0.75));
-  animation: xmas-twinkle 2.6s ease-in-out infinite;
-}
-
-/* Green and warm white bulbs on the same wire */
-[data-season="christmas"] .site-header::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='30'%3E%3Crect x='40' y='8.75' width='4' height='4' rx='.8' fill='%232a3a32'/%3E%3Cellipse cx='42' cy='18.25' rx='4.6' ry='6.4' fill='%233fdc84'/%3E%3Crect x='96' y='8.75' width='4' height='4' rx='.8' fill='%232a3a32'/%3E%3Cellipse cx='98' cy='18.25' rx='4.6' ry='6.4' fill='%23fff1c9'/%3E%3C/svg%3E");
-  filter: drop-shadow(0 0 4px rgba(255, 240, 200, 0.7));
-  animation: xmas-twinkle 2.6s ease-in-out -1.3s infinite;
-}
-
-@keyframes xmas-twinkle {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.45; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-season="christmas"] .site-header::before,
-  [data-season="christmas"] .site-header::after {
-    animation: none;
-  }
-}
-
-[data-season="christmas"] .main-nav a.nav-holiday {
-  color: var(--yellow);
-}
-
-/* --- Christmas banner (homepage and holiday page) --- */
-[data-season="christmas"] .hero-xmas {
-  display: block;
-  position: relative;
-  color: var(--xmas-snow);
-  text-align: left;
-  padding: 72px 0 64px;
-  background:
-    linear-gradient(100deg, rgba(10, 31, 23, 0.94) 0%, rgba(10, 31, 23, 0.82) 45%, rgba(10, 31, 23, 0.35) 100%),
-    linear-gradient(0deg, rgba(110, 15, 31, 0.55), transparent 55%),
-    url("../images/store-front.jpg") center / cover;
-}
-
-.hero-xmas h1 {
-  font-size: clamp(2.1rem, 6vw, 3.6rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  max-width: 14ch;
-  margin: 0 0 18px;
-  text-wrap: balance;
-}
-
-.hero-xmas h1 em {
-  font-style: normal;
-  color: var(--yellow);
-}
-
-.hero-xmas p {
-  font-size: 1.1rem;
-  color: var(--xmas-mist);
-  max-width: 46ch;
-  margin: 0 0 28px;
-}
-
-.hero-xmas .button {
-  margin: 0 10px 10px 0;
-}
-
-.hero-xmas .button-outline {
-  color: var(--xmas-snow);
-  border-color: rgba(255, 247, 230, 0.7);
-}
-
-.hero-xmas .button-outline:hover,
-.hero-xmas .button-outline:focus-visible {
-  background: var(--xmas-snow);
-  color: var(--black);
-}
-
-/* The order deadline under the buttons */
-.hero-xmas .hero-xmas-note {
-  margin: 14px 0 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--yellow);
-}
-
-/* --- The Holiday Table: Christmas Dinner, New Year's packages, fruit platters --- */
-[data-season="christmas"] .xmas-table {
-  display: block;
-  background:
-    radial-gradient(120% 60% at 50% 0%, rgba(255, 209, 0, 0.07), transparent 60%),
-    var(--xmas-night);
-  color: var(--xmas-snow);
-  padding: 72px 0 80px;
-}
-
-.xmas-table-head {
-  max-width: 640px;
-  margin: 0 0 36px;
-}
-
-.xmas-table-head h2 {
-  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin: 0 0 10px;
-  color: var(--xmas-snow);
-  text-align: left;
-}
-
-.xmas-table-head p {
-  color: var(--xmas-mist);
-  margin: 0;
-}
-
-.xmas-grid {
-  display: grid;
-  gap: 20px;
-}
-
-.xmas-table h3 {
-  margin: 0 0 16px;
-  font-size: 1.45rem;
-  line-height: 1.2;
-  color: var(--xmas-snow);
-}
-
-/* Christmas Dinner: the big cranberry plate */
-.xmas-dinner {
-  background:
-    radial-gradient(90% 70% at 100% 0%, rgba(255, 255, 255, 0.1), transparent 60%),
-    linear-gradient(160deg, var(--xmas-berry), var(--xmas-berry-dark));
-  border-radius: 14px;
-  padding: 28px 24px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-}
-
-.xmas-dinner h3 {
-  font-size: clamp(1.8rem, 5vw, 2.4rem);
-  letter-spacing: -0.01em;
-}
-
-.xmas-tiers {
-  list-style: none;
-  margin: 0 0 26px;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.xmas-tiers li {
-  display: grid;
-  gap: 2px;
-  padding: 14px 16px;
-  border: 1.5px solid rgba(255, 209, 0, 0.55);
-  border-radius: 10px;
-  background: rgba(40, 0, 8, 0.25);
-}
-
-.xmas-tier-price {
-  font-size: clamp(2rem, 7vw, 2.8rem);
-  font-weight: 800;
-  line-height: 1;
-  color: var(--yellow);
-  font-variant-numeric: tabular-nums;
-}
-
-.xmas-tier-who {
-  font-weight: 700;
-  font-size: 1.05rem;
-}
-
-.xmas-tier-trays {
-  font-size: 0.85rem;
-  color: #f4c9cf;
-}
-
-.xmas-pick {
-  margin: 0 0 10px;
-  font-weight: 800;
-  font-size: 0.95rem;
-  color: var(--yellow);
-}
-
-.xmas-courses {
-  margin: 0 0 20px;
-  display: grid;
-  gap: 0;
-}
-
-.xmas-courses div {
-  display: grid;
-  gap: 2px;
-  padding: 10px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.xmas-courses dt {
-  font-weight: 700;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #f4c9cf;
-}
-
-.xmas-courses dd {
-  margin: 0;
-  line-height: 1.55;
-}
-
-.xmas-opt {
-  white-space: nowrap;
-}
-
-.xmas-dot {
-  color: #f4c9cf;
-}
-
-.xmas-includes {
-  margin: 0 0 22px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  color: #fbe3e6;
-}
-
-.xmas-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 16px;
-  margin: 0;
-}
-
-.xmas-actions .button {
-  margin: 0;
-}
-
-.xmas-deadline {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--yellow);
-}
-
-.xmas-dinner .xmas-deadline {
-  color: #ffe58a;
-}
-
-/* New Year's and fruit platters: quieter pine panels beside the dinner */
-.xmas-side {
-  display: grid;
-  gap: 20px;
-  align-content: start;
-}
-
-.xmas-panel {
-  background: var(--xmas-pine);
-  border: 1px solid var(--xmas-pine-line);
-  border-radius: 14px;
-  padding: 24px;
-  overflow: hidden;
-}
-
-.xmas-panel .button-outline {
-  color: var(--xmas-snow);
-  border-color: var(--yellow);
-}
-
-.xmas-panel .button-outline:hover,
-.xmas-panel .button-outline:focus-visible {
-  background: var(--yellow);
-  color: var(--black);
-}
-
-.xmas-packages {
-  list-style: none;
-  margin: 0 0 20px;
-  padding: 0;
-}
-
-.xmas-packages li {
-  display: grid;
-  grid-template-columns: 6.2rem 1fr;
-  gap: 12px;
-  padding: 12px 0;
-  border-top: 1px solid var(--xmas-pine-line);
-}
-
-.xmas-pk-price {
-  font-weight: 800;
-  font-size: 1.25rem;
-  color: var(--yellow);
-  font-variant-numeric: tabular-nums;
-}
-
-.xmas-pk-what {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--xmas-mist);
-}
-
-.xmas-fruit img {
-  display: block;
-  width: calc(100% + 48px);
-  max-width: none;
-  height: auto;
-  aspect-ratio: 12 / 5;
-  object-fit: cover;
-  margin: -24px -24px 20px;
-}
-
-.xmas-sizes {
-  list-style: none;
-  margin: 0 0 20px;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.xmas-sizes li {
-  display: grid;
-  gap: 1px;
-  padding: 10px 8px;
-  text-align: center;
-  border: 1px solid var(--xmas-pine-line);
-  border-radius: 10px;
-}
-
-.xmas-sizes strong {
-  font-size: 1.35rem;
-  color: var(--yellow);
-  font-variant-numeric: tabular-nums;
-}
-
-.xmas-sizes span {
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-
-.xmas-sizes small {
-  font-size: 0.8rem;
-  color: var(--xmas-mist);
-}
-
-.xmas-closed {
-  max-width: 560px;
-  color: var(--xmas-mist);
-}
-
-.xmas-closed a {
-  color: var(--yellow);
-}
-
-.xmas-table :focus-visible,
-.hero-xmas :focus-visible {
-  outline: 3px solid var(--yellow);
-  outline-offset: 3px;
-}
-
-/* Holiday page in season: the soft menu background turns pine-tinted */
-[data-season="christmas"] .holiday-body #holiday-page {
-  background: #eef4ef;
-}
-
-@media (min-width: 900px) {
-  .xmas-grid {
-    grid-template-columns: 1.15fr 1fr;
-    align-items: start;
-  }
-
-  .xmas-grid-single {
-    grid-template-columns: minmax(0, 720px);
-  }
-
-  .xmas-dinner {
-    padding: 36px 36px 32px;
-  }
-
-  .xmas-courses div {
-    grid-template-columns: 7.5rem 1fr;
-    gap: 16px;
-    align-items: baseline;
-  }
-
-  [data-season="christmas"] .hero-xmas {
-    padding: 104px 0 96px;
-  }
-}
-
-@media (max-width: 420px) {
-  .xmas-packages li {
-    grid-template-columns: 1fr;
-    gap: 2px;
-  }
-}
-
-/* ============ 14. MOTION ============
-   Small, purposeful movement: feedback when something is tapped, banners that
-   settle in, menus that open smoothly, and a moment of delight when an order is sent.
-   Everything calms down for visitors who turn on "Reduce motion". */
-:root {
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);   /* fast start, soft landing */
-  --ease-pop: cubic-bezier(0.34, 1.4, 0.64, 1); /* a tiny overshoot, only for celebrations */
-}
-
-/* --- Press feedback: buttons give a little under your finger --- */
-.button:active,
-.qty-btn:active,
-.remove-btn:active {
-  transform: scale(0.97);
-  transition-duration: 100ms;
-}
-
-.qty-btn,
-.remove-btn {
-  transition: transform 160ms var(--ease-out), background 0.2s;
-}
-
-/* --- Banners settle in: heading, text and buttons rise a few pixels, one after another --- */
-.hero .container > * {
-  animation: hero-in 650ms var(--ease-out) backwards;   /* backwards: hover and press still work after */
-}
-
-.hero .container > :nth-child(2) { animation-delay: 70ms; }
-.hero .container > :nth-child(3) { animation-delay: 140ms; }
-.hero .container > :nth-child(4),
-.hero .container > :nth-child(5) { animation-delay: 200ms; }
-.hero .container > :nth-child(n + 6) { animation-delay: 260ms; }
-
-@keyframes hero-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
-/* --- Order page: menu categories open and close smoothly (newer browsers; others just snap) --- */
-.order-menu {
-  interpolate-size: allow-keywords;
-}
-
-.order-cat::details-content {
-  block-size: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition:
-    block-size 320ms var(--ease-out),
-    opacity 240ms var(--ease-out),
-    content-visibility 320ms allow-discrete;
-}
-
-.order-cat[open]::details-content {
-  block-size: auto;
-  opacity: 1;
-}
-
-/* --- Order tray: a new item slides in; adding the same item again flashes its price --- */
-.tray-line-new {
-  animation: tray-in 360ms var(--ease-out) both;
-}
-
-@keyframes tray-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.98);
-  }
-}
-
-.tray-line-bump .tray-line-price {
-  display: inline-block;
-  animation: price-bump 420ms var(--ease-out);
-}
-
-@keyframes price-bump {
-  30% {
-    transform: scale(1.12);
-    color: #8a6d00;
-  }
-}
-
-/* --- Order sent / list received: the thank-you panel pops in with its check mark --- */
-.order-done:not([hidden]) {
-  animation: done-in 520ms var(--ease-out) both;
-}
-
-.order-done:not([hidden]) h2::before {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 56px;
-  margin: 0 auto 12px;
-  border-radius: 50%;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 28px no-repeat,
-    var(--yellow);
-  animation: done-check 560ms var(--ease-pop) 120ms both;
-}
-
-@keyframes done-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.97);
-  }
-}
-
-@keyframes done-check {
-  from {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-}
-
-/* --- Reduce motion: no movement, just gentle fades where something appears --- */
-@media (prefers-reduced-motion: reduce) {
-  .hero .container > *,
-  .tray-line-new,
-  .order-done:not([hidden]),
-  .order-done:not([hidden]) h2::before {
-    animation: soft-fade 200ms ease both;
-  }
-
-  .tray-line-bump .tray-line-price {
-    animation: none;
-  }
-
-  .order-cat::details-content {
-    transition: none;
-  }
-
-  .button:active,
-  .qty-btn:active,
-  .remove-btn:active {
-    transform: none;
-  }
-}
-
-@keyframes soft-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-/* --- Banner photos drift slowly closer (a copy of the banner's own background, zoomed) --- */
-.hero:not(.holiday-hero) {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.hero:not(.holiday-hero)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: inherit;           /* the same photo and dark tint as the banner */
-  transform-origin: 60% 40%;
-  animation: banner-drift 26s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-@keyframes banner-drift {
-  from { transform: scale(1); }
-  to   { transform: scale(1.09); }
-}
-
-/* --- Snowfall over the Christmas banner (drawn by js/snow.js) --- */
-.snow-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;          /* never blocks the buttons */
-  z-index: 0;
-}
-
-.hero-xmas .container {
-  position: relative;
-  z-index: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero:not(.holiday-hero)::before {
-    animation: none;
-  }
-}
-
-/* --- Christmas: a Santa hat on the logo's crown (drawn in the logo's own cartoon style) --- */
-[data-season="christmas"] .site-header .container > a:first-child {
-  position: relative;
-  display: inline-block;
-  line-height: 0;
-}
-
-[data-season="christmas"] .site-header .container > a:first-child::after {
-  content: "";
-  position: absolute;
-  left: 35%;
-  top: -15%;
-  width: 30%;
-  aspect-ratio: 100 / 80;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cpath d='M12 60 C15 36 33 12 60 9 C77 7 91 15 93 31 L85 35 C81 26 74 24 68 27 C75 39 79 49 83 60 Z' fill='%23d62b35' stroke='%23111' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M24 52 C28 36 40 22 56 17' fill='none' stroke='%23ff6b72' stroke-width='3' stroke-linecap='round' opacity='.7'/%3E%3Crect x='5' y='54' width='86' height='18' rx='9' fill='%23fff' stroke='%23111' stroke-width='3'/%3E%3Ccircle cx='89' cy='36' r='9' fill='%23fff' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E") center / contain no-repeat;
-  transform: rotate(-12deg);
-  transform-origin: 40% 90%;
-  pointer-events: none;
 }
 
 /* --- Weekly Sales page: sale dates in the banner, and the ad two pages wide on computers --- */

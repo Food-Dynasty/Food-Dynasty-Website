@@ -106,7 +106,8 @@
     }
 
     if ((flyer.pages || [])[0]) {
-      part("flyer").innerHTML = '<img src="' + esc(flyer.pages[0]) + '" alt="' + esc(flyer.title + " menu") + '">';
+      part("image").src = flyer.pages[0];
+      part("image").alt = flyer.title + " menu";
       part("flyer").hidden = false;
     }
     box.hidden = false;
@@ -135,8 +136,6 @@
       heroDates.textContent = dates.replace("Valid ", "Deals good ");
       heroDates.hidden = false;
     }
-    // Pages ease in as they scroll into view (js/animate.js)
-    if (window.FDReveal) window.FDReveal(box.querySelectorAll(".flyer-page"));
   }
 
   // ---------- Homepage: headline deals in the "This Week's Deals" band ----------

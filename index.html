@@ -23,15 +23,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261201i">
-  <script src="js/season.js?v=20261201i"></script>
-  <script src="js/nav.js?v=20261201i"></script>
-  <script src="js/animate.js?v=20261201i" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261203a">
+  <script src="js/nav.js?v=20261203a"></script>
+  <script src="js/animate.js?v=20261203a" defer></script>
   <!-- Catering menu data (holiday prices), then the flyer loader -->
-  <script src="js/catering-menu.js?v=20261201i" defer></script>
-  <script src="js/flyers.js?v=20261201i" defer></script>
-  <script src="js/holiday-table.js?v=20261201i" defer></script>
-  <script src="js/snow.js?v=20261201i" defer></script>
+  <script src="js/catering-menu.js?v=20261203a" defer></script>
+  <script src="js/flyers.js?v=20261203a" defer></script>
 </head>
 
 <body>
@@ -61,30 +58,8 @@
 
   <main>
 
-    <!-- Christmas banner (shown Dec 1 – Jan 1, see js/season.js) -->
-    <section class="hero hero-xmas season-only">
-      <div class="container">
-        <h1>Christmas dinner for the whole family, <em>cooked by us</em></h1>
-        <p>Pick your appetizer, pasta, entree, vegetable and potato. We cook it all, and you pick it up at 1071 Bay St or we deliver it for $15.</p>
-        <a class="button" href="order.html#christmas">Order Christmas Dinner</a>
-        <a class="button button-outline" href="#holiday-table">See What's Included</a>
-        <p class="hero-xmas-note" data-xmas-deadline hidden></p>
-      </div>
-    </section>
-
-    <!-- Holiday Table (filled by js/holiday-table.js from the catering menu) -->
-    <section class="xmas-table season-only" id="holiday-table" hidden>
-      <div class="container">
-        <div class="xmas-table-head">
-          <h2>The Holiday Table</h2>
-          <p>Christmas dinner, New Year's party packages and fresh fruit platters. Order online at least 3 days ahead and we'll call to confirm.</p>
-        </div>
-        <div class="xmas-grid" data-table></div>
-      </div>
-    </section>
-
     <!-- Hero -->
-    <section class="hero season-hide">
+    <section class="hero">
       <div class="container">
         <p class="eyebrow">Welcome to Food Dynasty</p>
 
@@ -104,6 +79,7 @@
       </div>
       <div class="container holiday-feature-inner">
         <div class="holiday-feature-text">
+          <p class="eyebrow">Holiday Dinners</p>
           <h2 data-title>Holiday Menu</h2>
           <p class="holiday-note" data-note hidden></p>
           <ul class="holiday-prices" data-prices hidden></ul>
@@ -113,8 +89,9 @@
             <a class="button button-outline" href="tel:+17188161100">Call 718-816-1100</a>
           </div>
         </div>
-        <!-- The menu picture is added by js/flyers.js -->
-        <a class="holiday-feature-flyer" href="holiday.html" data-flyer hidden></a>
+        <a class="holiday-feature-flyer" href="holiday.html" data-flyer hidden>
+          <img src="" alt="" data-image>
+        </a>
       </div>
     </section>
 

@@ -23,14 +23,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261201i">
-  <script src="js/season.js?v=20261201i"></script>
-  <script src="js/nav.js?v=20261201i"></script>
-  <script src="js/animate.js?v=20261201i" defer></script>
-  <script src="js/flyers.js?v=20261201i" defer></script>
-  <script src="js/catering-menu.js?v=20261201i" defer></script>
-  <script src="js/holiday-table.js?v=20261201i" defer></script>
-  <script src="js/snow.js?v=20261201i" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261203a">
+  <script src="js/nav.js?v=20261203a"></script>
+  <script src="js/animate.js?v=20261203a" defer></script>
+  <script src="js/flyers.js?v=20261203a" defer></script>
 </head>
 
 <!-- holiday-loading hides the title until the theme is known -->
@@ -61,32 +57,12 @@
 
   <main>
 
-    <!-- Christmas banner and Holiday Table (shown Dec 1 – Jan 1, see js/season.js) -->
-    <section class="hero hero-xmas season-only">
-      <div class="container">
-        <h1>Christmas &amp; New Year's at <em>Food Dynasty</em></h1>
-        <p>Let us do the cooking. Order online, call 718-816-1100, or stop by the deli counter at least 3 days before your party.</p>
-        <a class="button" href="order.html#christmas">Order Online</a>
-        <a class="button button-outline" href="tel:+17188161100">Call 718-816-1100</a>
-        <p class="hero-xmas-note" data-xmas-deadline hidden></p>
-      </div>
-    </section>
-
-    <section class="xmas-table season-only" id="holiday-table" hidden>
-      <div class="container">
-        <div class="xmas-table-head">
-          <h2>The Holiday Table</h2>
-          <p>Everything we're making for the holidays this year. Prices are plus tax. Pickup is free, or we deliver for $15.</p>
-        </div>
-        <div class="xmas-grid" data-table></div>
-      </div>
-    </section>
-
-    <section class="hero holiday-hero season-hide">
+    <section class="hero holiday-hero">
       <div class="holiday-decor" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
       <div class="container">
+        <p class="eyebrow">Holiday Dinners</p>
         <h1 id="holiday-title">Holiday Menu</h1>
         <p class="holiday-note" id="holiday-note" hidden></p>
         <p>Let us do the cooking. Call or stop by the deli counter to place your order.</p>
